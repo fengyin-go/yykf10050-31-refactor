@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routers import ROUTERS
-from app.store import store
+from app import store as store_module
 
 app = FastAPI(title="合同审查台", version="1.0.0")
 
@@ -25,13 +25,13 @@ app.add_middleware(
 @app.get("/api/health")
 def health() -> dict[str, object]:
     """健康检查：确认服务已经监听、示例数据已经就绪。"""
-    return {"ok": True, "app": settings.app_name, "modules": len(store.module_names())}
+    return {"ok": True, "app": settings.app_name, "modules": len(store_module.store.module_names())}
 
 
 @app.get("/api/overview")
 def overview() -> dict[str, object]:
     """运营概览：把各业务模块的待处理量汇总成看板卡片。"""
-    return store.overview()
+    return store_module.store.overview()
 
 
 # 资源路由含 /api/{module}，必须放在 health / overview 之后注册，

@@ -4,6 +4,7 @@ from __future__ import annotations
 from app.services.base import BaseModuleService
 from app.services.contract import ContractService
 from app.services.clause import ClauseService
+from app.services.classification import ClassificationService
 from app.services.risk_model import RiskModelService
 from app.services.risk_result import RiskResultService
 from app.services.review import ReviewService
@@ -26,6 +27,7 @@ from app.services.report import ReportService
 SERVICES: dict[str, BaseModuleService] = {
     "contract": ContractService(),
     "clause": ClauseService(),
+    "classification": ClassificationService(),
     "risk_model": RiskModelService(),
     "risk_result": RiskResultService(),
     "review": ReviewService(),
